@@ -24,8 +24,8 @@
 // The requestLine format is GET /filemanager/{SECRET}
 //
 void processGETfilemanager(int sock, char *requestLine) {
-	char *aux, line[2*B_SIZE];
-	char uri[2*B_SIZE];
+	char *aux, line[4*B_SIZE];
+	char uri[4*B_SIZE];
 
 	do {    // read and ignore the remaining header lines
 		readLineCRLF(sock,line);
@@ -36,6 +36,7 @@ void processGETfilemanager(int sock, char *requestLine) {
 	aux=uri;
         while(*aux!=32) {aux++;} *aux=0;
 	// The URI's last element is the access secret
+	// puts(uri);puts(access_secret);
 	if(strcmp(uri,access_secret)) {
 		sprintf(line,"%s<body bgcolor=yellow><h1>Sorry, access denied.</h1>%s",html_header,HTML_BODY_FOOTER);
 		sendHttpStringResponse(sock, "401 Unauthorized", "text/html", line);
