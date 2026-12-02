@@ -3,7 +3,12 @@
 
 #define LS_COMMAND_LINE "ls -FAH1"
 
-void processGETfilemanager(int sock, char *request_line);
+#ifdef __NetBSD__
+#define LS_COMMAND_LINE "ls -FA1"
+#else
+#define LS_COMMAND_LINE "ls -FAH1"
+#endif
+
 void processPOSTfilemanager(int sock, char *request_line);
 
 void processPOSTupload(int sock, char *baseFolder);
