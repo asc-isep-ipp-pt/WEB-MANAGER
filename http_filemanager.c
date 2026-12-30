@@ -677,9 +677,9 @@ void sendListResponse(int sock, char *cwd) {
 		       <input type=hidden name=object2 value=><input type=hidden name=cwd value='%s'></form> \
 		       <p><img src=/favicon.ico width=32 height=32><font size=6>   <i>Directory content listing for</i> [<b>%s</b>]</font><br><small>(%s)</small> \
 		       <p><table width=100%% border=0 cellspacing=3><tr> \
-		       <td align=center valign=top style=\"width:250px\"><details><summary>CREATE</summary><p><input id=mkobjname type=text> \
-		       <p><input type=button value=\"FOLDER\" onclick=\"act('mkdir',document.getElementById('mkobjname').value,'');\"> \
-		       <input type=button value=\" FILE \" onclick=\"act('mkfile',document.getElementById('mkobjname').value,'');\"></p></details</td> \
+		       <td align=center valign=top style=\"width:250px\"><details><summary>Create</summary><p><input id=mkobjname type=text> \
+		       <p><input type=button value=\"Folder\" onclick=\"act('mkdir',document.getElementById('mkobjname').value,'');\"> \
+		       <input type=button value=\" File \" onclick=\"act('mkfile',document.getElementById('mkobjname').value,'');\"></p></details</td> \
 		       <td></td>",html_header,access_secret,cwd,cwd,title);
 
 	fwrite(list,1,strlen(list),tmpFile);
@@ -734,7 +734,7 @@ void sendListResponse(int sock, char *cwd) {
 	//
 	//
 	
-	strcpy(list,"<td align=center valign=top style=\"width:450px\"><details><summary>CLIPBOARD</summary><p><table width=100% border=0 cellpadding=2>");
+	strcpy(list,"<td align=center valign=top style=\"width:450px\"><details><summary>Clipboard</summary><p><table width=100% border=0 cellpadding=2>");
 	aux=list+strlen(list);
 	
 	sprintf(line,"%s \"%s\"", LS_COMMAND_LINE, clipboard_folder);
@@ -767,12 +767,12 @@ void sendListResponse(int sock, char *cwd) {
 	// CD - navigation
 	
 	aux=aux+strlen(aux);
-	strcpy(aux,"<p><input type=button value=\"/root\" onClick=\"javascript:act('cd','/root','');\">   <input type=button value=\"/etc\" onClick=\"javascript:act('cd','/etc','');\">   \
-			<input type=button value=\"/var\" onClick=\"javascript:act('cd','/var','');\">  ");
+	strcpy(aux,"<p><input type=button value=\"/root\" onClick=\"javascript:act('cd','/root','');\"> &nbsp; <input type=button value=\"/etc\" onClick=\"javascript:act('cd','/etc','');\"> \
+		&nbsp; <input type=button value=\"/var\" onClick=\"javascript:act('cd','/var','');\"> &nbsp; <input type=button value=\"/usr\" onClick=\"javascript:act('cd','/usr','');\">");
 
 	if(strcmp(cwd,root_folder)) {
-		strcat(aux,"<input type=button value=\"../ (parent folder)\" onClick=\"javascript:act('cdup','','');\">  \
-			<input type=button value=\"/ (filesystem's root)\" onClick=\"javascript:act('cd','/','');\">");
+		strcat(aux," &nbsp; <input type=button value=\"../ (parent folder)\" onClick=\"javascript:act('cdup','','');\">  \
+			&nbsp; <input type=button value=\"/ (filesystem's root)\" onClick=\"javascript:act('cd','/','');\">");
 	}
 
 	fwrite(list,1,strlen(list),tmpFile);
