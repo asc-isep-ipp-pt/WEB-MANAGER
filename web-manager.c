@@ -89,7 +89,11 @@ int main(int argc, char **argv) {
 	
 
 	bzero((char *)&req,sizeof(req));
-	req.ai_family = AF_INET6;       // requesting an IPv6 local address will allow both IPv4 and IPv6 clients to connect
+#ifndef __OpenBSD__
+        req.ai_family = AF_INET6;       // requesting an IPv6 local address will allow both IPv4 and IPv6 clients to connect
+#else
+        req.ai_family = AF_INET;       // IPv4 only on OpenBSD
+#endif
 	req.ai_socktype = SOCK_STREAM;
 	req.ai_flags = AI_PASSIVE;      // local address
 
@@ -104,8 +108,10 @@ int main(int argc, char **argv) {
 	err=1; // ENABLE SO_REUSEADDRE
         if(setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &err, sizeof(int))==-1) { perror("Failed to set SO_REUSEADDR"); close(sock); exit(1); }
 
-	err=0; // DISABLE IPV6_V6ONLY
-	if(setsockopt(sock, IPPROTO_IPV6, IPV6_V6ONLY, &err, sizeof(int))==-1) { perror("Failed to set IPV6_V6ONLY"); close(sock); exit(1); }
+#ifndef __OpenBSD__
+        err=0; // DISABLE IPV6_V6ONLY
+        if(setsockopt(sock, IPPROTO_IPV6, IPV6_V6ONLY, &err, sizeof(int))==-1) { perror("Failed to set IPV6_V6ONLY"); close(sock); exit(1); }
+#endif
 
 	if(bind(sock,(struct sockaddr *)list->ai_addr, list->ai_addrlen)==-1) {
         	perror("Bind failed");close(sock);freeaddrinfo(list);exit(1);}
