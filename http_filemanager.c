@@ -799,7 +799,8 @@ void sendListResponse(int sock, char *cwd) {
 		else {type='r';aux++;*aux=0;}
 
 		aux=list;
-		strcpy(aux,"<p><details><summary>    ");
+		//strcpy(aux,"<p><details><summary>    ");
+		sprintf(aux,"<p><details><summary>%s  ", type=='/'?"&#128193;":(type=='@'?"&#128279;":(type=='*'?"&#9881;":"&#128196;")));
 		aux=aux+strlen(aux);
 
 		if(type=='/') sprintf(aux,"<a href=\"javascript:act('cd','%s','');\"><b>%s/</b></a>",line,line);

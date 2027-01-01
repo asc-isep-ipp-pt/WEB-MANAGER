@@ -7,7 +7,7 @@
 #define HTML_BODY_FOOTER "<footer><hr><small>Ultra Basic Web Manager version 0.2, September 2025<br><i>André Moreira (asc@isep.ipp.pt)</i></small></footer></body></html>"
 
 #define HTML_HEADER_TEMPLATE "<html><head> <meta charset=\"UTF-8\"><title>%s</title><script>function act(a,o,o2){document.main.action.value=a;document.main.object.value=o;document.main.object2.value=o2;document.main.submit();} \
-	</script><style> details > summary{padding:4px;background-color:#c0c0c0;width:90%%;border:none;box-shadow:2px 2px 3px #bbbbbb; cursor:pointer; } \
+	</script><style> details > summary{padding:4px;background-color:#f0f0f0;width:90%%;border:none;box-shadow:2px 2px 3px #bbbbbb; cursor:pointer; } \
 	details > p { background-color:#cfcfcf;width:90%%;padding:4px;margin:0;box-shadow: 2px 2px 3px #bbbbbb; } \
 	body,body[bgcolor]{background:#a0a0a0;color:var(--ink);font:14px/1.5 system-ui,-apple-system,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif} \
 	h1,h2,h3{line-height:1.25;margin:0 0 .5rem}p{margin:0 0 .6rem} \
