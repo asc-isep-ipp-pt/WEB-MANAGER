@@ -4,7 +4,7 @@
 
 #define BASE_FOLDER "www"
 
-#define HTML_BODY_FOOTER "<footer><hr><small>Ultra Basic Web Manager version 0.2, September 2025<br><i>André Moreira (asc@isep.ipp.pt)</i></small></footer></body></html>"
+#define HTML_BODY_FOOTER "<footer><hr><small>Ultra Basic Web Manager version 0.5, January 2027<br><i>André Moreira (asc@isep.ipp.pt)</i></small></footer></body></html>"
 
 #define HTML_HEADER_TEMPLATE "<html><head> <meta charset=\"UTF-8\"><title>%s</title><script>function act(a,o,o2){document.main.action.value=a;document.main.object.value=o;document.main.object2.value=o2;document.main.submit();} \
 	</script><style> details > summary{padding:4px;background-color:#f0f0f0;width:90%%;border:none;box-shadow:2px 2px 3px #bbbbbb; cursor:pointer; } \
@@ -13,6 +13,7 @@
 	h1,h2,h3{line-height:1.25;margin:0 0 .5rem}p{margin:0 0 .6rem} \
 	font,font[size]{font:inherit;color:inherit}font[color=red]{color:var(--danger)}font[color=green]{color:var(--ok)}font[color=blue]{color:var(--accent)} \
 	small{color:var(--muted)}b,strong{font-weight:600}hr{border:0;border-top:1px solid var(--line);margin:1rem 0} \
+	input[type=button],button,.btn{font:inherit;font-weight:450;cursor:pointer;border:1px solid #e2e8f0;border-radius:6px;padding:7px 11px;background:#e2e8f0;color:var(--ink);transition:background .12s,transform .05s;white-space:nowrap} \
 	</style></head>"
 
 

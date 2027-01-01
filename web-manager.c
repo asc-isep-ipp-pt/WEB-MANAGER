@@ -204,7 +204,7 @@ void appendCommandsExecutionHTML(char *buff, int count) {
 	aux=buff;
 	n=0; while(n<count) {
 		n++;
-		sprintf(aux,"<p><input id=comm%i value=\"%s\" type=text size=60>&nbsp;<input type=button value=\" RUN \" onclick=\"execComm(document.getElementById('comm%i').value,%i);\"></p>",n, commandLine[n-1],n,n);
+		sprintf(aux,"<p><input id=comm%i value=\"%s\" type=text size=60>&nbsp;<input type=button value=\" Run \" onclick=\"execComm(document.getElementById('comm%i').value,%i);\"></p>",n, commandLine[n-1],n,n);
 		aux=aux+strlen(aux);
 	}
 }

@@ -466,7 +466,7 @@ void sendDetailsResponse(int sock, char *cwd, char *obj) {
 		<form name=main method=POST action=/filemanager enctype=text/plain><input type=hidden name=secret value='%s'><input type=hidden name=action value=list><input type=hidden name=object value=> \
 		<input type=hidden name=object2 value=><input type=hidden name=cwd value='%s'></form> \
 		<p><img src=/favicon.ico width=32 height=32><font size=6>   <i>Properties/details about</i> [<b>%s</b>]</font><br><small>%s</small> \
-		<p><input type=button value=\" CLOSE \" onclick=\"act('list','','');\"></p><hr> \
+		<p><input type=button value=\" Close \" onclick=\"act('list','','');\"></p><hr> \
 		",html_header,access_secret,cwd,filename,title);
 
 	aux=list+strlen(list);
@@ -688,14 +688,14 @@ void sendListResponse(int sock, char *cwd) {
 	readCommandLinesFromSettings();
 	appendCommandsExecutionHTML(aux,7);
 	aux=aux+strlen(aux);
-	strcpy(aux,"<p><textarea cols=70 rows=15 disabled readonly id=commout style=\"resize:vertical\" wrap=off>Command line execution result (stdout). To see stderr as well,\nredirect it to stdout (append 2>&1 to the command line).</textarea></details></td>");
+	strcpy(aux,"<p><textarea cols=70 rows=15 disabled readonly id=commout style=\"resize:vertical\" wrap=off>The command line execution result (stdout) is presented here. To see\nstderr as well, redirect it to stdout (append 2>&1 to the command line).</textarea></details></td>");
 
 	fwrite(list,1,strlen(list),tmpFile);
 
 	strcpy(list,"<td align=center valign=top style=\"width:400px\"><details><summary>Upload file from URL (wget)</summary><p>");
 	if(wget_command) {
 		strcat(list,"<input id=urlwget type=url name=urlwget size=40> \
-			<p><input type=button value=\"DOWNLOAD\" onclick=\"act('wget',document.getElementById('urlwget').value,'');\"></p></details></td>");
+			<p><input type=button value=\"Download\" onclick=\"act('wget',document.getElementById('urlwget').value,'');\"></p></details></td>");
 	}
 	else {
 		strcat(list,"Sorry, the wget command is not available</p></details></td>");
@@ -748,15 +748,15 @@ void sendListResponse(int sock, char *cwd) {
 		sprintf(aux,"<tr><td align=center style=\"width:200px\" style=\"vertical-align:middle\"><small><b>%s", line);
 		if(type=='/') strcat(aux,"/"); else if(type=='@') strcat(aux," →");
 		aux=aux+strlen(aux);
-		sprintf(aux,"</b></small></td><td align=center style=\"width:200px\"><input type=button value=\"PASTE\" onclick=\"act('pasteclip','%s','');\">   \
-				<input type=button value=\"DELETE\" onclick=\"act('deleteclip','%s','');\"></td></tr>", line, line);
+		sprintf(aux,"</b></small></td><td align=center style=\"width:200px\"><input type=button value=\"Paste\" onclick=\"act('pasteclip','%s','');\">   \
+				<input type=button value=\"Delete\" onclick=\"act('deleteclip','%s','');\"></td></tr>", line, line);
 		aux=aux+strlen(aux);
 		i++;
 	}
 	pclose(p);
 	if(i>1) {
 		strcpy(aux,"<tr><td colspan=2 align=center><hr><input type=button value=\"PASTE ALL\" onclick=\"act('pasteclipALL','all','');\">  \
-			           <input type=button value=\"DELETE ALL\" onclick=\"act('deleteclipALL','all','');\"></td></tr>");
+			           <input type=button value=\"Delete All\" onclick=\"act('deleteclipALL','all','');\"></td></tr>");
 		aux=aux+strlen(aux);
 	}
 	strcpy(aux,"</table></details></tr></table></p><hr>");
@@ -772,7 +772,7 @@ void sendListResponse(int sock, char *cwd) {
 
 	if(strcmp(cwd,root_folder)) {
 		strcat(aux," &nbsp; <input type=button value=\"../ (parent folder)\" onClick=\"javascript:act('cdup','','');\">  \
-			&nbsp; <input type=button value=\"/ (filesystem's root)\" onClick=\"javascript:act('cd','/','');\">");
+			&nbsp; <input type=button value=\"/ (filesystem root)\" onClick=\"javascript:act('cd','/','');\">");
 	}
 
 	fwrite(list,1,strlen(list),tmpFile);
@@ -835,7 +835,7 @@ void sendListResponse(int sock, char *cwd) {
 
 		// RENAME or CLONE 
 		aux=aux+strlen(aux);
-		sprintf(aux,"<td align=center valign=top style=\"width:250px\"><details><summary>RENAME/CLONE</summary> \
+		sprintf(aux,"<td align=center valign=top style=\"width:250px\"><details><summary>Rename/Clone</summary> \
 	       		<p><input id=ren%i type=text value=\"%s\"> \
 			<p><input type=button value=Rename onclick=\"act('rename','%s',document.getElementById('ren%i').value);\"> \
 			<input type=button value=Sym.link onclick=\"act('symlink','%s',document.getElementById('ren%i').value);\"> \
@@ -843,14 +843,14 @@ void sendListResponse(int sock, char *cwd) {
 			elem, line, line, elem, line, elem, line, elem);
 
 		// DELETE 
-		strcat(aux,"<td align=center valign=top style=\"width:250px\"><details><summary>DELETE</summary><p>");
+		strcat(aux,"<td align=center valign=top style=\"width:250px\"><details><summary>Delete</summary><p>");
 		aux=aux+strlen(aux);
-		if(type=='/') sprintf(aux,"<input type=button value=\"Confirm Remove Folder and Contents\" onClick=\"javascript:act('rm','%s','');\"></p></details></td>",line); 
-		else sprintf(aux,"<input type=button value=\"Confirm Remove File\" onClick=\"javascript:act('rm','%s','');\"></p></details></td>",line); 
+		if(type=='/') sprintf(aux,"<input type=button value=\"Confirm remove folder and contents\" onClick=\"javascript:act('rm','%s','');\"></p></details></td>",line); 
+		else sprintf(aux,"<input type=button value=\"Confirm remove file\" onClick=\"javascript:act('rm','%s','');\"></p></details></td>",line); 
 
 		// COPY TO CLIPBOARD
 		aux=aux+strlen(aux);
-		sprintf(aux,"<td align=center valign=top style=\"width:200px\"><input type=button value=\"COPY to CLIPBOARD\" onClick=\"javascript:act('copytoclip','%s','');\"></td>",line);
+		sprintf(aux,"<td align=center valign=top style=\"width:200px\"><input type=button value=\"Copy to Clipboard\" onClick=\"javascript:act('copytoclip','%s','');\"></td>",line);
 		strcat(aux,"</tr></table><hr></p></details>");
 
 		fwrite(list,1,strlen(list),tmpFile);
@@ -1036,17 +1036,17 @@ void sendTextFileEditorResponse(int sock, char *cwd, char *obj) {
 	fileContent[c]=0;
 
 	if(isText) {
-		sprintf(list,"<p><table border=0 cellspacing=3><tr><td align=center valign=top style=\"width:400px\"><details><summary>CLOSE</summary> \
-	<p><input type=button value=\" LOSE CHANGES AND CLOSE \" onclick=\"act('list','','');\">   \
-	<input type=button value=\" SAVE AND CLOSE \" onclick=\"act('viewedit-save-close','%s','');\"></details></p></td> \
-	<td align=center valign=top style=\"width:300px\"><details><summary>SAVE / SAVE AS</summary> \
-	<p><input id=saveasname type=text value='%s' size=30'></p><p><input type=button value=\" SAVE \" onclick=\"act('viewedit-save',document.getElementById('saveasname').value,'');\"></p> \
+		sprintf(list,"<p><table border=0 cellspacing=3><tr><td align=center valign=top style=\"width:400px\"><details><summary>Close</summary> \
+	<p><input type=button value=\" Lose changes and close \" onclick=\"act('list','','');\">   \
+	<input type=button value=\" Save and close \" onclick=\"act('viewedit-save-close','%s','');\"></details></p></td> \
+	<td align=center valign=top style=\"width:300px\"><details><summary>Save / Save as</summary> \
+	<p><input id=saveasname type=text value='%s' size=30'></p><p><input type=button value=\" Save \" onclick=\"act('viewedit-save',document.getElementById('saveasname').value,'');\"></p> \
 	</details></td><td align=center valign=top style=\"width:600px\"><details><summary>Execute command line</summary>", obj, obj);
 		
 		fwrite(list,1,strlen(list),tmpFile);
 		appendCommandsExecutionHTML(list,5);
 		fwrite(list,1,strlen(list),tmpFile);
-		strcpy(list,"<p><textarea cols=70 rows=8 disabled readonly id=commout style=\"resize:vertical\" wrap=off>Command line execution result (stdout). To see stderr as well,\nredirect it to stdout (append 2>&1 to the command line).</textarea></details></td> \
+		strcpy(list,"<p><textarea cols=70 rows=8 disabled readonly id=commout style=\"resize:vertical\" wrap=off>The command line execution result (stdout) is presented here. To see\nstderr as well, redirect it to stdout (append 2>&1 to the command line).</textarea></details></td> \
 	</table><hr><p><textarea cols=150 rows=40 name=usertext id=ustx \
 	onkeydown=\"if(event.keyCode===9){var v=this.value,s=this.selectionStart,e=this.selectionEnd;this.value=v.substring(0,s)+'\t'+v.substring(e);this.selectionStart=this.selectionEnd=s+1;return false;}\">");
 			
